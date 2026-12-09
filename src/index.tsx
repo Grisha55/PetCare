@@ -9,6 +9,7 @@ import { AuthProvider } from './app/providers/auth-provider';
 import { PetProvider } from './app/providers/pet-provider/PetProvider';
 import { MedicalRecordsProvider } from './app/providers/medical-records-provider/ui/MedicalRecordsProvider';
 import { PassportProvider } from './entities/passport/context';
+import { ProfileProvider } from './app/providers/profile-provider/ProfileProvider';
 
 createRoot(document.getElementById('root')!).render(
 	<StrictMode>
@@ -18,7 +19,9 @@ createRoot(document.getElementById('root')!).render(
 					<PetProvider>
 						<PassportProvider>
 							<MedicalRecordsProvider>
-								<App />
+                <ProfileProvider>
+								  <App />
+                </ProfileProvider>
 							</MedicalRecordsProvider>
 						</PassportProvider>
 					</PetProvider>

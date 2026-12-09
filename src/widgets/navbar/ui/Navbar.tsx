@@ -32,6 +32,8 @@ export const Navbar = () => {
 
 	const petName = pet?.name || 'NoName';
 	const userEmail = user?.email || '';
+  const userName = user?.user_metadata.name || '';
+  console.log(user?.user_metadata.name);
 
 	// Функция для получения содержимого аватара
 	const getAvatarContent = () => {
@@ -114,7 +116,7 @@ export const Navbar = () => {
 					>
 						<div className={cls.image_block}>{getAvatarContent()}</div>
 						<div className={cls.info}>
-							<span className={cls.petName}>{petName}</span>
+							<span className={cls.petName}>{userName}</span>
 							<span className={cls.userEmail}>{userEmail}</span>
 						</div>
 					</div>

@@ -24,7 +24,7 @@ export const getProfile = async (userId: string) => {
     if (!data) {
       // Получаем данные пользователя из auth
       const { data: { user } } = await supabase.auth.getUser();
-      
+
       if (user) {
         const newProfile = {
           id: userId,
@@ -73,6 +73,7 @@ export const updateProfile = async (userId: string, updates: { name?: string; av
 };
 
 export const updateUserEmail = async (newEmail: string) => {
+  console.trace('updateUserEmail called with:', newEmail);
   try {
     const { data, error } = await supabase.auth.updateUser({
       email: newEmail

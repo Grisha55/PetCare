@@ -60,7 +60,7 @@ export const AuthProvider = ({ children }: Props) => {
 
 		const { error } = await supabase.auth.signUp({
 			email,
-			password
+			password,
 		})
 
 		if (error) throw error
@@ -73,6 +73,13 @@ export const AuthProvider = ({ children }: Props) => {
 
 	}
 
+  const updateUserMetadata = async (data: { name?: string }) => {
+    const { error } = await supabase.auth.updateUser({
+      data: data
+    })
+    if (error) throw error;
+  }
+
 	return (
 		<AuthContext.Provider
 			value={{
@@ -80,7 +87,8 @@ export const AuthProvider = ({ children }: Props) => {
 				loading,
 				login,
 				register,
-				logout
+				logout,
+        updateUserMetadata
 			}}
 		>
 			{children}
