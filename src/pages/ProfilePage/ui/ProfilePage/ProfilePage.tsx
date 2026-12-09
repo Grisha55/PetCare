@@ -6,7 +6,6 @@ import {
 	unsaveTip,
 	type SavedTip
 } from '../../../../entities/saved-tip';
-import { useProfile } from '../../../../entities/user/hooks/useProfile';
 import { Breadcrumbs } from '../../../../features/breadcrumbs';
 import { ProfileHeader } from '../../../../features/profile-header';
 import { SavedTipsList } from '../../../../features/saved-tips-list';
@@ -16,6 +15,7 @@ import { Navbar } from '../../../../widgets/navbar';
 import { ProfileCard } from '../../../../widgets/profile-card';
 import { ProfileForm } from '../../../../widgets/profile-form';
 import cls from './ProfilePage.module.scss';
+import { useProfile } from '../../../../app/providers/profile-provider/useProfile';
 
 const ProfilePage = () => {
 	const { user, logout } = useAuth();

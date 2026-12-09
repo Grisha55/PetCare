@@ -2,8 +2,8 @@ import { Camera, Mail, PawPrint, User } from 'lucide-react';
 import { useRef } from 'react';
 import { useAuth } from '../../../app/providers/auth-provider';
 import { usePet } from '../../../app/providers/pet-provider/usePet';
-import { useProfile } from '../../../entities/user/hooks/useProfile';
 import cls from './ProfileCard.module.scss';
+import { useProfile } from '../../../app/providers/profile-provider/useProfile';
 
 export const ProfileCard = () => {
 	const { user } = useAuth();
