@@ -96,13 +96,13 @@ export const ProfileForm = () => {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line
     setFormData({
       name: profile?.name || user?.user_metadata.name || "",
       email: user?.email || "",
       password: "",
       confirmPassword: "",
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id]);
 
   return (

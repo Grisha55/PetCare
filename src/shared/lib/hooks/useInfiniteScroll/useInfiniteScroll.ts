@@ -9,6 +9,7 @@ export interface UseInfiniteScroll {
 export function useInfiniteScroll({ callback, triggerRef, wrapperRef }: UseInfiniteScroll) {
 
 	useEffect(() => {
+    const currentTrigger = triggerRef.current;
 		let observer: IntersectionObserver | null = null;
 		const options = {
 			root: wrapperRef.current,
@@ -28,7 +29,7 @@ export function useInfiniteScroll({ callback, triggerRef, wrapperRef }: UseInfin
 
 		return () => {
 			if (observer) {
-				observer.unobserve(triggerRef.current);
+				observer.unobserve(currentTrigger);
 			}
 		}
 	}, [triggerRef, wrapperRef, callback]);
