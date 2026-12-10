@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [ 26.x ]
+        node-version: [26.x]
     steps:
       - uses: actions/checkout@v3
       - name: Staring Node.js ${{ matrix.node-version }}
@@ -15,7 +15,7 @@ jobs:
       - name: install modules
         run: npm install
       - name: build project
-        run: npm run bild
+        run: npm run build
       - name: lint code
         run: npm run lint
       - name: ui tests
