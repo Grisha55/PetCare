@@ -2,11 +2,13 @@ import { useState, type FC } from 'react';
 import { supabase } from '../../../shared/api/supabase';
 import { Button } from '../../../shared/ui/Button/Button';
 import styles from './DeleteAccount.module.scss';
+import { useNavigate } from 'react-router-dom';
 
 export const DeleteAccount: FC = () => {
 	const [isConfirming, setIsConfirming] = useState(false);
 	const [isDeleting, setIsDeleting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
 
 	const handleDeleteClick = () => {
 		setIsConfirming(true);
@@ -38,7 +40,7 @@ export const DeleteAccount: FC = () => {
 			sessionStorage.clear();
 
 			// Перенаправляем на главную
-			window.location.href = '/';
+			navigate('/');
 		} catch (err) {
 			console.error('❌ Ошибка:', err);
 			setError(
