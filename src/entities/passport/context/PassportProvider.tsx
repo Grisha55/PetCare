@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from 'react';
+import { useState, useEffect, useCallback, type ReactNode } from 'react';
 import type { PassportPhoto } from '../model/types';
 import { getPassportPhotos } from '../../../shared/api/passportApi';
 import { usePet } from '../../../app/providers/pet-provider/usePet';
@@ -9,7 +9,7 @@ export const PassportProvider = ({ children }: { children: ReactNode }) => {
 	const [loading, setLoading] = useState(true);
 	const { pet } = usePet();
 
-	const refreshPhotos = async () => {
+	const refreshPhotos = useCallback(async () => {
 		if (!pet?.id) {
 			setPhotos([]);
 			setLoading(false);
@@ -26,11 +26,11 @@ export const PassportProvider = ({ children }: { children: ReactNode }) => {
 		} finally {
 			setLoading(false);
 		}
-	};
+	}, [pet?.id]);
 
 	useEffect(() => {
 		refreshPhotos();
-	}, [pet?.id]);
+	}, [refreshPhotos]);
 
 	const addPhoto = (photo: PassportPhoto) => {
 		setPhotos(prev => [...prev, photo]);
