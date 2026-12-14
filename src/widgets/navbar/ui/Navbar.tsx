@@ -27,7 +27,8 @@ export const Navbar = () => {
 	const links = [
 		{ to: '/', icon: <FaHome />, label: 'Дом' },
 		{ to: '/passport', icon: <FaDog />, label: 'Паспорт' },
-		{ to: '/tips', icon: <FaLightbulb />, label: 'Советы' }
+		{ to: '/tips', icon: <FaLightbulb />, label: 'Советы' },
+    { to: `/pets/${pet?.id}/medical`, icon: <FaLightbulb />, label: 'Медицинская история' }
 	];
 
 	const petName = pet?.name || 'NoName';
