@@ -14,6 +14,7 @@ import { Provider } from "react-redux";
 import { store } from "./shared/lib/redux/redux";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./shared/api/query-client";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -27,6 +28,7 @@ createRoot(document.getElementById("root")!).render(
                   <MedicalRecordsProvider>
                     <ProfileProvider>
                       <App />
+                      <SpeedInsights />
                     </ProfileProvider>
                   </MedicalRecordsProvider>
                 </PassportProvider>
