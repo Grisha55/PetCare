@@ -1,4 +1,3 @@
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
@@ -17,26 +16,24 @@ import { queryClient } from "./shared/api/query-client";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <Provider store={store}>
-      <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
-          <ThemeProvider>
-            <AuthProvider>
-              <PetProvider>
-                <PassportProvider>
-                  <MedicalRecordsProvider>
-                    <ProfileProvider>
-                      <App />
-                      <SpeedInsights />
-                    </ProfileProvider>
-                  </MedicalRecordsProvider>
-                </PassportProvider>
-              </PetProvider>
-            </AuthProvider>
-          </ThemeProvider>
-        </BrowserRouter>
-      </QueryClientProvider>
-    </Provider>
-  </StrictMode>,
+  <Provider store={store}>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <ThemeProvider>
+          <AuthProvider>
+            <PetProvider>
+              <PassportProvider>
+                <MedicalRecordsProvider>
+                  <ProfileProvider>
+                    <App />
+                    <SpeedInsights />
+                  </ProfileProvider>
+                </MedicalRecordsProvider>
+              </PassportProvider>
+            </PetProvider>
+          </AuthProvider>
+        </ThemeProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
+  </Provider>,
 );
