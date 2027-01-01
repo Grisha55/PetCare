@@ -15,7 +15,7 @@ export const ProfileProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,8 +39,9 @@ export const ProfileProvider = ({
   }, [user]);
 
   useEffect(() => {
+    if (authLoading || !user) return;
     loadProfile();
-  }, [loadProfile]);
+  }, [authLoading, user, loadProfile]);
 
   const updateUserData = async (data: {
     name?: string;

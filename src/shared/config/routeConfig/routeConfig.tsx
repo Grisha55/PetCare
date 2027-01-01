@@ -8,11 +8,15 @@ import { TipsPage } from '../../../pages/TipsPage'
 import LoginPage from '../../../pages/LoginPage'
 import ResetPasswordPage from '../../../pages/ResetPasswordPage'
 import PetMedicalHistoryPage  from '../../../pages/pet-medical-history/ui/PetMedicalHistoryPage'
+import { ForbiddenPage } from '../../../pages/ForbiddenPage/ForbiddenPage'
+import type { UserRole } from '../../lib/authorization/types'
+import { UsersPage } from '../../../features/admin/UsersPage'
 // import { withTheme } from '../../../app/providers/ThemeProvider'
 
 export interface AppRoute {
 	path: string
 	component: ComponentType
+  roles?: UserRole[];
 }
 
 export const AppRoutes = {
@@ -26,6 +30,7 @@ export const AppRoutes = {
 
 export type AppRoutes = typeof AppRoutes[keyof typeof AppRoutes]
 
+// eslint-disable-next-line
 export const routeConfig: Record<string, AppRoute> = {
 	[AppRoutes.LOGIN]: {
 		path: '/login',
@@ -47,6 +52,15 @@ export const routeConfig: Record<string, AppRoute> = {
 		path: '/passport',
 		component: PassportPage,
 	},
+  adminUsers: {
+    path: '/admin/users',
+    component: UsersPage,
+    roles: ['admin'],
+  },
+  forbidden: {
+    path: '/forbidden',
+    component: ForbiddenPage,
+  },
 	[AppRoutes.PROFILE]: {
 		path: '/profile',
 		component: ProfilePage,

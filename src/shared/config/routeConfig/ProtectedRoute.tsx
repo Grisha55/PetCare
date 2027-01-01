@@ -2,26 +2,27 @@ import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../../app/providers/auth-provider';
 import { LoadingScreen } from '../../ui/LoadingScreen';
+import type { UserRole } from '../../lib/authorization/types';
+import { useRole } from '../../../app/providers/auth-provider/useRole';
 
-interface Props {
-	children: ReactNode;
-}
+export const ProtectedRoute = ({ children, roles }: {children: ReactNode; roles?: UserRole[]}) => {
+	const { loading, role: roleFromAuth } = useAuth();
+  const roleFromUseRole = useRole();
 
-export const ProtectedRoute = ({ children }: Props) => {
-	const { user, loading } = useAuth();
-
-	console.log('ProtectedRoute - user:', user, 'loading:', loading);
+  console.log("[ProtectedRoute]", {
+    loading,
+    roleFromAuth,
+    roleFromUseRole,
+    roles,
+    willForbidden: !roleFromAuth || !roles?.includes(roleFromAuth),
+  });
 
 	if (loading) {
 		return <LoadingScreen />;
 	}
 
-	if (!user) {
-		console.log('No user, redirecting to /login');
-		// Перенаправляем на страницу входа, а не регистрации
-		return <Navigate to="/login" />;
-	}
-
-	console.log('User authenticated, rendering children');
-	return children;
+	if (roles && (!roleFromAuth || !roles.includes(roleFromAuth))) {
+    return <Navigate to="/forbidden" replace />;
+  }
+	return <>{children}</>;
 };
