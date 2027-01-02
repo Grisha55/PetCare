@@ -14,6 +14,7 @@ import { store } from "./shared/lib/redux/redux";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./shared/api/query-client";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { AppPermissionsProvider } from "./shared/lib/authorization/AppCan";
 
 createRoot(document.getElementById("root")!).render(
   <Provider store={store}>
@@ -21,16 +22,18 @@ createRoot(document.getElementById("root")!).render(
       <BrowserRouter>
         <ThemeProvider>
           <AuthProvider>
-            <PetProvider>
-              <PassportProvider>
-                <MedicalRecordsProvider>
-                  <ProfileProvider>
-                    <App />
-                    <SpeedInsights />
-                  </ProfileProvider>
-                </MedicalRecordsProvider>
-              </PassportProvider>
-            </PetProvider>
+            <AppPermissionsProvider>
+              <PetProvider>
+                <PassportProvider>
+                  <MedicalRecordsProvider>
+                    <ProfileProvider>
+                      <App />
+                      <SpeedInsights />
+                    </ProfileProvider>
+                  </MedicalRecordsProvider>
+                </PassportProvider>
+              </PetProvider>
+            </AppPermissionsProvider>
           </AuthProvider>
         </ThemeProvider>
       </BrowserRouter>

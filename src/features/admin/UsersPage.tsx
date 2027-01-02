@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import styles from "./UsersPage.module.scss";
 import { supabase } from "../../shared/api/supabase";
 import { UserRole } from "../../shared/lib/authorization/types";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useAppPermissions } from "../../shared/lib/authorization/AppCan";
 
 const usersKey = ["admin", "users"] as const;
 
@@ -11,7 +13,7 @@ function useAllUsers() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("profiles")
-        .select("id, username, email, role")
+        .select("id, name, email, role")
         .order("created_at", { ascending: false });
       if (error) throw error;
       return data;
@@ -40,8 +42,17 @@ function useUpdateUserRole() {
 }
 
 export function UsersPage() {
+  const p = useAppPermissions();
+
   const { data: users = [], isLoading, error } = useAllUsers();
   const updateRole = useUpdateUserRole();
+  const navigate = useNavigate();
+
+  const handleGoHome = () => {
+    navigate("/");
+  };
+
+  if (!p.admin.canManageUsers) return <Navigate to="/forbidden" replace />;
 
   if (isLoading) return <div className={styles.state}>Loading...</div>;
   if (error) {
@@ -64,7 +75,7 @@ export function UsersPage() {
         <tbody className={styles.tableBody}>
           {users.map((user) => (
             <tr key={user.id}>
-              <td className={styles.cell}>{user.username}</td>
+              <td className={styles.cell}>{user.name}</td>
               <td className={styles.cell}>{user.email}</td>
               <td className={styles.cell}>
                 <select
@@ -88,6 +99,9 @@ export function UsersPage() {
           ))}
         </tbody>
       </table>
+      <button className={styles.goHomeBtn} onClick={handleGoHome}>
+        На главную
+      </button>
     </div>
   );
 }
